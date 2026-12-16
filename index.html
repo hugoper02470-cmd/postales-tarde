@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postales de la tarde • Maia</title>
+    <link rel="stylesheet" href="maia.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="luz-tarde">
+
+    <!-- Cielo, sol que baja con el scroll, silueta de paisaje y canvas de fuegos -->
+    <div class="cielo-fijo" aria-hidden="true">
+        <div class="sol-scroll" id="sol-scroll"></div>
+        <div class="paisaje-horizonte"></div>
+        <canvas id="fuegos-canvas"></canvas>
+    </div>
+
+    <!-- EDITABLE: Cambia "ararinha.mp3" por el nombre exacto de tu archivo de audio en la misma carpeta -->
+    <audio id="musica-fondo" src="fly love; Carlinhos Brown (sub. esp. & letra portugués).mp3" loop preload="auto"></audio>
+
+    <main class="pagina">
+        <!-- PORTADA -->
+        <header class="portada">
+            <div class="portada-top">
+                <span class="sello-correo">COLECCIÓN DE POSTALES</span>
+
+                <div class="controles-audio">
+                    <button type="button" class="btn-audio" id="btn-musica" onclick="toggleMusica()">
+                        🎵 Música: OFF
+                    </button>
+                </div>
+            </div>
+
+            <!-- EDITABLE: Saludo y texto inicial -->
+            <h1>Hola, <span class="cursiva">Maia</span></h1>
+            <p class="bajada">
+                Hice este recorrido largo para que avances despacio mientras suena la música. Toca cada postal para enderezarla y leer la frase corta que guarda debajo.
+            </p>
+
+            <div class="selector-hora">
+                <span>Luz del cielo:</span>
+                <button type="button" class="btn-hora activo" onclick="cambiarLuz('tarde', this)">Dorada</button>
+                <button type="button" class="btn-hora" onclick="cambiarLuz('ocaso', this)">Ocaso</button>
+                <button type="button" class="btn-hora" onclick="cambiarLuz('crepusculo', this)">Crepúsculo</button>
+            </div>
+        </header>
+
+        <!-- BLOQUE 01 -->
+        <section class="bloque">
+            <div class="bloque-top">
+                <span class="indice">01</span>
+                <div>
+                    <h2>Primeras postales</h2>
+                    <p class="ayuda">Toca cada foto para ver su frase debajo.</p>
+                </div>
+            </div>
+
+            <div class="mesa-postales">
+                <!-- EDITABLE: Postal 1 -->
+                <article class="postal flota-1" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1761047453165-010ede278e97?fm=jpg&q=60&w=1000&auto=format&fit=crop" alt="Atardecer sobre el agua">
+                    </div>
+                    <div class="titulo-postal">Agua quieta</div>
+                    <p class="frase-debajo">Así de bonita eres tú cuando sonríes sin darte cuenta.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 2 -->
+                <article class="postal flota-2" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1000&q=80" alt="Cielo con nubes cálidas">
+                    </div>
+                    <div class="titulo-postal">Cielo encendido</div>
+                    <p class="frase-debajo">Tan bonita como este cielo cuando mezcla naranja y violeta.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 3 -->
+                <article class="postal flota-3" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Horizonte al caer el sol">
+                    </div>
+                    <div class="titulo-postal">Horizonte abierto</div>
+                    <p class="frase-debajo">Así de bonita te ves cuando estás en paz.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- BLOQUE 02 -->
+        <section class="bloque">
+            <div class="bloque-top">
+                <span class="indice">02</span>
+                <div>
+                    <h2>Luz y calma</h2>
+                    <p class="ayuda">Cada postal guarda una frase distinta o mensaje nms.</p>
+                </div>
+            </div>
+
+            <div class="mesa-postales">
+                <!-- EDITABLE: Postal 4 -->
+                <article class="postal flota-2" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=1000&q=80" alt="Luz dorada en el horizonte">
+                    </div>
+                    <div class="titulo-postal">Última claridad</div>
+                    <p class="frase-debajo">Así de bonita es tu forma de notar los detalles simples.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 5 -->
+                <article class="postal flota-3" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=1000&q=80" alt="Siluetas al atardecer">
+                    </div>
+                    <div class="titulo-postal">Siluetas de tarde</div>
+                    <p class="frase-debajo">Tan bonita como el último rayo de sol antes de que aparezcan las estrellas.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 6 -->
+                <article class="postal flota-1" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80" alt="Olas suaves al caer la tarde">
+                    </div>
+                    <div class="titulo-postal">Ritmo lento</div>
+                    <p class="frase-debajo">Así de bonita eres cuando vas a tu propio ritmo y nada te apura.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- BLOQUE 03 -->
+        <section class="bloque">
+            <div class="bloque-top">
+                <span class="indice">03</span>
+                <div>
+                    <h2>Colores que cambian</h2>
+                    <p class="ayuda">Sigue bajando despacio mientras suena la canción.</p>
+                </div>
+            </div>
+
+            <div class="mesa-postales">
+                <!-- EDITABLE: Postal 7 -->
+                <article class="postal flota-3" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1704972841788-86fac20fc87e?fm=jpg&q=60&w=1000&auto=format&fit=crop" alt="Atardecer con montaña al fondo">
+                    </div>
+                    <div class="titulo-postal">Cerro y brisa</div>
+                    <p class="frase-debajo">Mira cerro porteño en el fondo mmm.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 8 -->
+                <article class="postal flota-1" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1000&q=80" alt="Paisaje amplio al atardecer">
+                    </div>
+                    <div class="titulo-postal">Mirador de tarde</div>
+                    <p class="frase-debajo">Espectacular para tirarse en paracaidas ahí mmm.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 9 -->
+                <article class="postal flota-2" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80" alt="Valle y reflejos cálidos">
+                    </div>
+                    <div class="titulo-postal">Reflejo dorado</div>
+                    <p class="frase-debajo">Así de bonita es tu risa cuando aparece de golpe.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- BLOQUE 04 -->
+        <section class="bloque">
+            <div class="bloque-top">
+                <span class="indice">04</span>
+                <div>
+                    <h2>Pausa y horizonte</h2>
+                    <p class="ayuda">Más postales para acompañar la música.</p>
+                </div>
+            </div>
+
+            <div class="mesa-postales">
+                <!-- EDITABLE: Postal 10 -->
+                <article class="postal flota-1" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=80" alt="Rayos cálidos sobre el campo">
+                    </div>
+                    <div class="titulo-postal">Hilos de sol</div>
+                    <p class="frase-debajo">Tomando tereré ahí, uff.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 11 -->
+                <article class="postal flota-2" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" alt="Camino abierto al caer la tarde">
+                    </div>
+                    <div class="titulo-postal">Camino tranquilo</div>
+                    <p class="frase-debajo">Parece marte a los costados jajajaj, hake, sali del guión un poco.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 12 -->
+                <article class="postal flota-3" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=80" alt="Tarde serena cerca del agua">
+                    </div>
+                    <div class="titulo-postal">Tarde serena</div>
+                    <p class="frase-debajo">Que no vea ambar esta postal porfavoor.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- BLOQUE 05 -->
+        <section class="bloque">
+            <div class="bloque-top">
+                <span class="indice">05</span>
+                <div>
+                    <h2>Antes de que caiga la noche</h2>
+                    <p class="ayuda">Últimas postales antes del cierre.</p>
+                </div>
+            </div>
+
+            <div class="mesa-postales">
+                <!-- EDITABLE: Postal 13 -->
+                <article class="postal flota-2" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80" alt="Cielo teñido de tonos suaves">
+                    </div>
+                    <div class="titulo-postal">Tonos suaves</div>
+                    <p class="frase-debajo">Estrella fugaz, pedí un deseo mmm.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 14 -->
+                <article class="postal flota-3" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80" alt="Lago tranquilo al atardecer">
+                    </div>
+                    <div class="titulo-postal">Espejo de tarde</div>
+                    <p class="frase-debajo">Mira un poco el lago ypacarai, aunque lgmte es mas verde y lila tb.</p>
+                </article>
+
+                <!-- EDITABLE: Postal 15 -->
+                <article class="postal flota-1" onclick="abrirPostal(this)">
+                    <div class="marco">
+                        <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1000&q=80" alt="Horizonte suave al caer el día">
+                    </div>
+                    <div class="titulo-postal">Cierre dorado</div>
+                    <p class="frase-debajo">Y este es el lago ypacarai tb, "PONELE".</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- BLOQUE 06: FUEGOS ARTIFICIALES Y SOBRE CON SELLO DE LACRE -->
+        <section class="bloque">
+            <div class="bloque-top">
+                <span class="indice">06</span>
+                <div>
+                    <h2>Fuegos artificiales y sobre</h2>
+                    <p class="ayuda">Lanza fuegos artificiales al cielo o abre el sobre para dejar una nota.</p>
+                </div>
+            </div>
+
+            <div class="acciones-cierre">
+                <button type="button" class="btn-fuegos" onclick="lanzarFuegos()">🎆 Lanzar fuegos artificiales</button>
+            </div>
+
+            <div class="sobre-caja" id="sobre-caja">
+                <button type="button" class="sello-lacre" id="sello-lacre" onclick="abrirSobre()">
+                    <span>M</span>
+                    <small>Toca el sello para abrir el sobre</small>
+                </button>
+
+                <div class="contenido-sobre oculto" id="contenido-sobre">
+                    <!-- EDITABLE: Placeholder de la nota -->
+                    <textarea id="nota-libre" rows="3" placeholder="Escribe aquí lo que quieras..."></textarea>
+
+                    <div class="botones-nota">
+                        <button type="button" class="btn-guardar" onclick="guardarNota()">Guardar en el sobre</button>
+                        <button type="button" class="btn-borrar" onclick="borrarNota()">Limpiar</button>
+                    </div>
+
+                    <div id="nota-guardada" class="nota-guardada oculto"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="pie">
+            <!-- EDITABLE: Pie de página -->
+            <p>Hecho para Maia • 2026</p>
+        </footer>
+    </main>
+
+    <script>
+        function cambiarLuz(modo, boton) {
+            document.body.className = 'luz-' + modo;
+            document.querySelectorAll('.btn-hora').forEach(b => b.classList.remove('activo'));
+            boton.classList.add('activo');
+        }
+
+        function abrirPostal(tarjeta) {
+            tarjeta.classList.toggle('abierta');
+        }
+
+        // El sol baja suavemente con el scroll a lo largo de la página larga
+        window.addEventListener('scroll', () => {
+            const sol = document.getElementById('sol-scroll');
+            if (sol) {
+                const alturaMax = document.documentElement.scrollHeight - window.innerHeight;
+                const progreso = alturaMax > 0 ? window.scrollY / alturaMax : 0;
+                const desplazamiento = Math.min(progreso * 340, 340);
+                sol.style.transform = `translate(-50%, ${desplazamiento}px)`;
+            }
+        });
+
+        // Música de fondo ("Ararinha" desde archivo local)
+        const audioMusica = document.getElementById('musica-fondo');
+        audioMusica.volume = 0.45;
+
+        function toggleMusica() {
+            const btn = document.getElementById('btn-musica');
+            if (audioMusica.paused) {
+                audioMusica.play().then(() => {
+                    btn.innerText = '🎵 Música: ON';
+                    btn.classList.add('activa');
+                }).catch(() => {
+                    btn.innerText = '⚠️ Revisa ararinha.mp3';
+                });
+            } else {
+                audioMusica.pause();
+                btn.innerText = '🎵 Música: OFF';
+                btn.classList.remove('activa');
+            }
+        }
+
+        // Sobre con sello de lacre
+        function abrirSobre() {
+            document.getElementById('sello-lacre').classList.add('oculto');
+            document.getElementById('contenido-sobre').classList.remove('oculto');
+        }
+
+        // Fuegos artificiales en canvas
+        const canvas = document.getElementById('fuegos-canvas');
+        const ctx = canvas.getContext('2d');
+        let particulas = [];
+        let animando = false;
+
+        function ajustarCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        ajustarCanvas();
+        window.addEventListener('resize', ajustarCanvas);
+
+        function lanzarFuegos() {
+            const colores = ['#ffbe0b', '#fb5607', '#ff006e', '#8338ec', '#3a86ff', '#ffd166'];
+            const explosiones = 5;
+
+            for (let e = 0; e < explosiones; e++) {
+                setTimeout(() => {
+                    const cx = canvas.width * (0.18 + Math.random() * 0.64);
+                    const cy = canvas.height * (0.16 + Math.random() * 0.36);
+                    const color = colores[Math.floor(Math.random() * colores.length)];
+
+                    for (let i = 0; i < 40; i++) {
+                        const angulo = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.15;
+                        const velocidad = 1.8 + Math.random() * 4.4;
+                        particulas.push({
+                            x: cx,
+                            y: cy,
+                            vx: Math.cos(angulo) * velocidad,
+                            vy: Math.sin(angulo) * velocidad,
+                            vida: 1,
+                            decay: 0.014 + Math.random() * 0.012,
+                            color
+                        });
+                    }
+
+                    if (!animando) {
+                        animando = true;
+                        loopFuegos();
+                    }
+                }, e * 240);
+            }
+        }
+
+        function loopFuegos() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particulas = particulas.filter(p => p.vida > 0);
+
+            for (const p of particulas) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.055;
+                p.vx *= 0.985;
+                p.vida -= p.decay;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(p.vida, 0);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            if (particulas.length > 0) {
+                requestAnimationFrame(loopFuegos);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                animando = false;
+            }
+        }
+
+        function guardarNota() {
+            const texto = document.getElementById('nota-libre').value.trim();
+            const caja = document.getElementById('nota-guardada');
+            if (!texto) {
+                caja.innerText = 'Escribe algo antes de guardar.';
+                caja.classList.remove('oculto');
+                return;
+            }
+            caja.innerText = '💌 Nota guardada en el sobre: ' + texto;
+            caja.classList.remove('oculto');
+        }
+
+        function borrarNota() {
+            document.getElementById('nota-libre').value = '';
+            const caja = document.getElementById('nota-guardada');
+            caja.innerText = '';
+            caja.classList.add('oculto');
+        }
+    </script>
+</body>
+</html>
